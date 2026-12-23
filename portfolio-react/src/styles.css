@@ -287,7 +287,7 @@ footer { text-align: center; color: var(--soft); font-size: 14px; padding: 32px 
 .wh-rua { font: 600 13px var(--mono); color: #0c2a4a; }
 .wh-dir { color: #0396da; font-weight: 700; text-align: center; }
 .wh-cell { aspect-ratio: 1.6; border-radius: 8px; display: grid; place-items: center; font: 700 14px var(--mono); color: #fff; border: 2px solid transparent; }
-.g-a { background: #0c7a4b; } .g-b { background: #5aa469; } .g-c { background: #b9d7bf; }
+.g-a { background: #0c7a4b; } .g-b { background: #5aa469; } .g-c { background: #b9d7bf; color: #0c2a4a; }
 .wh-cell.pick { border-color: #ff3d9a; box-shadow: 0 0 0 3px rgba(255, 61, 154, 0.25); }
 .wh-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; color: #5b6b82; }
 .wh-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; border: 2px solid transparent; }
