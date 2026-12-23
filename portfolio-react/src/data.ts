@@ -6,7 +6,11 @@ export const profile = {
   name: 'Rodrigo Arcanjo',
   role: 'Desenvolvedor Full Stack',
   city: 'Fortaleza, CE',
-  headline: 'Desenvolvedor full stack que já tem sistemas rodando dentro de uma empresa.',
+  greeting: 'Olá, eu sou',
+  headline: 'Construo sistemas que rodam a operação de verdade.',
+  roles: ['Desenvolvedor Full Stack', 'React, Next.js e Node.js', 'Java e Spring Boot', 'UX/UI e Design'],
+  photo: '/rodrigo.jpg',
+  available: 'Disponível para novas oportunidades',
   bio: 'Desenvolvo software desde 2020. Sou graduado em Análise e Desenvolvimento de Sistemas e pós-graduando em Engenharia de Software. Atuo como desenvolvedor full stack e freelancer, entregando sistemas web, APIs e apps com foco em desempenho, escalabilidade e manutenibilidade. Também trabalho com UX/UI e design.',
   tags: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Java e Spring Boot', 'PostgreSQL', 'MySQL', 'Supabase', 'Docker', 'UX/UI'],
 };
@@ -19,6 +23,7 @@ export const stats = [
 ];
 
 export type Project = {
+  path: string;
   kicker: string;
   title: string;
   summary: string;
@@ -36,6 +41,7 @@ const gh = 'https://github.com/rodrigoarcanjo23/';
 
 export const projects: Project[] = [
   {
+    path: '~/projetos/viapro-erp',
     kicker: 'ERP + WMS · Munila',
     title: 'ViaPro ERP: armazém, produção, compras e financeiro num só sistema',
     summary: 'Substituiu planilhas e um sistema legado de um distribuidor e montador de produtos. A regra de estoque fica toda no servidor, então web e app sempre mostram o mesmo número.',
@@ -62,6 +68,7 @@ export const projects: Project[] = [
     result: ['Colocado em uso na operação da empresa, com web, app de celular e coletor Android consumindo a mesma API.', { fill: 'Preencher: um número de impacto, como itens controlados ou tempo poupado' }],
   },
   {
+    path: '~/projetos/munilalog',
     kicker: 'Logística · Munila',
     title: 'MunilaLog: entregas, fretes e transportadoras de ponta a ponta',
     summary: 'Acompanha cada nota fiscal do faturamento até a entrega e cruza tudo com os CT-es, as faturas e as tabelas de frete. Funciona na web e como app Android.',
@@ -81,6 +88,7 @@ export const projects: Project[] = [
     result: ['Substituiu as planilhas de controle logístico da empresa.', { fill: 'Preencher: um número de impacto, como entregas acompanhadas ou economia com contestações de frete' }],
   },
   {
+    path: '~/projetos/doc-em-dia',
     kicker: 'SaaS web e Android',
     title: 'DOC em dia: gestor de vencimentos de licenças e documentos',
     summary: 'Controla a validade de licenças, laudos e documentos obrigatórios, como ASO, PCMSO e AVCB, e avisa antes que vençam.',
@@ -102,11 +110,11 @@ export const projects: Project[] = [
 ];
 
 export const sites = [
-  { title: 'munila.com.br', href: 'https://munila.com.br/', text: 'Site institucional da Munila, com história, marcas, catálogo de produtos, blog e contato.', tags: ['WordPress', 'Elementor'] },
-  { title: 'beegreen.eco.br', href: 'https://beegreen.eco.br/', text: 'Site da Beegreen, marca de cuidados pessoais naturais e veganos, com produtos, blog e formulário que abre a conversa no WhatsApp.', tags: ['WordPress', 'Elementor'] },
-  { title: '60fitmais.com.br', href: 'https://60fitmais.com.br/', text: 'Site do 60+FIT, treino online para pessoas acima de 60 anos, com planos, perguntas frequentes e blog.', tags: ['WordPress', 'Elementor'] },
-  { title: 'E-commerces', text: 'Lojas online para pequenas empresas e restaurantes.', fill: 'Preencher: nomes ou links de 1 ou 2 lojas', tags: [] as string[] },
-  { title: 'Embalagens Munila', text: 'Criação das artes das embalagens dos produtos da marca, além de catálogos e peças de comunicação.', tags: ['Design de embalagem', 'Photoshop', 'Identidade visual'] },
+  { icon: 'globe', title: 'munila.com.br', href: 'https://munila.com.br/', text: 'Site institucional da Munila, com história, marcas, catálogo de produtos, blog e contato.', tags: ['WordPress', 'Elementor'] },
+  { icon: 'globe', title: 'beegreen.eco.br', href: 'https://beegreen.eco.br/', text: 'Site da Beegreen, marca de cuidados pessoais naturais e veganos, com produtos, blog e formulário que abre a conversa no WhatsApp.', tags: ['WordPress', 'Elementor'] },
+  { icon: 'globe', title: '60fitmais.com.br', href: 'https://60fitmais.com.br/', text: 'Site do 60+FIT, treino online para pessoas acima de 60 anos, com planos, perguntas frequentes e blog.', tags: ['WordPress', 'Elementor'] },
+  { icon: 'cart', title: 'E-commerces', text: 'Lojas online para pequenas empresas e restaurantes.', fill: 'Preencher: nomes ou links de 1 ou 2 lojas', tags: [] as string[] },
+  { icon: 'box', title: 'Embalagens Munila', text: 'Criação das artes das embalagens dos produtos da marca, além de catálogos e peças de comunicação.', tags: ['Design de embalagem', 'Photoshop', 'Identidade visual'] },
 ];
 
 export const experience: { period: Text; title: string; text: Text[]; now?: boolean }[] = [
@@ -136,14 +144,25 @@ export const education = {
 };
 
 export const skills = [
-  { title: 'Front-end e mobile', items: ['React', 'Next.js', 'React Router', 'Context API', 'TypeScript', 'JavaScript', 'Vite', 'HTML e CSS responsivo', 'Acessibilidade', 'SEO', 'Angular', 'Capacitor', 'Android Studio'] },
-  { title: 'Back-end e dados', items: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL', 'MySQL', 'PL/pgSQL', 'Supabase', 'Firebase', 'RLS', 'JWT', 'APIs REST', 'Java', 'Spring Boot', 'C#', 'TDD e JUnit'] },
-  { title: 'Entrega e design', items: ['Git e GitHub', 'Docker', 'GitHub Actions', 'Vercel e Cron', 'Render', 'WordPress', 'Elementor', 'UI/UX e design system', 'Design de embalagem', 'Photoshop', 'IA no desenvolvimento', 'Inglês B1'] },
+  { icon: 'code', title: 'Front-end e mobile', items: ['React', 'Next.js', 'React Router', 'Context API', 'TypeScript', 'JavaScript', 'Vite', 'HTML e CSS responsivo', 'Acessibilidade', 'SEO', 'Angular', 'Capacitor', 'Android Studio'] },
+  { icon: 'server', title: 'Back-end e dados', items: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'PostgreSQL', 'MySQL', 'PL/pgSQL', 'Supabase', 'Firebase', 'RLS', 'JWT', 'APIs REST', 'Java', 'Spring Boot', 'C#', 'TDD e JUnit'] },
+  { icon: 'palette', title: 'Entrega e design', items: ['Git e GitHub', 'Docker', 'GitHub Actions', 'Vercel e Cron', 'Render', 'WordPress', 'Elementor', 'UI/UX e design system', 'Design de embalagem', 'Photoshop', 'IA no desenvolvimento', 'Inglês B1'] },
 ];
 
-export const contact: { label: string; value: Text; href?: string }[] = [
-  { label: 'E-mail', value: 'rodrigoarcanjo690@gmail.com', href: 'mailto:rodrigoarcanjo690@gmail.com' },
-  { label: 'LinkedIn', value: 'linkedin.com/in/rodrigoarcanjo25', href: 'https://www.linkedin.com/in/rodrigoarcanjo25/' },
-  { label: 'GitHub', value: 'github.com/rodrigoarcanjo23', href: 'https://github.com/rodrigoarcanjo23' },
-  { label: 'Currículo', value: { fill: 'Preencher: link do PDF' } },
+export const contact: { label: string; icon: string; value: Text; href?: string }[] = [
+  { label: 'E-mail', icon: 'mail', value: 'rodrigoarcanjo690@gmail.com', href: 'mailto:rodrigoarcanjo690@gmail.com' },
+  { label: 'LinkedIn', icon: 'linkedin', value: 'linkedin.com/in/rodrigoarcanjo25', href: 'https://www.linkedin.com/in/rodrigoarcanjo25/' },
+  { label: 'GitHub', icon: 'github', value: 'github.com/rodrigoarcanjo23', href: 'https://github.com/rodrigoarcanjo23' },
+  { label: 'Currículo', icon: 'briefcase', value: { fill: 'Preencher: link do PDF' } },
+];
+
+export const techStrip = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'Java', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Supabase', 'Firebase', 'Docker', 'Vercel', 'GitHub Actions', 'Capacitor'];
+
+export const codeCard = [
+  { k: 'const', v: ' dev = {' },
+  { k: '  nome', v: ": 'Rodrigo Arcanjo'," },
+  { k: '  stack', v: ": ['React', 'Node', 'Java']," },
+  { k: '  emProducao', v: ': 3,' },
+  { k: '  cafe', v: ': true,' },
+  { k: '', v: '};' },
 ];

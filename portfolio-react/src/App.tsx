@@ -2,21 +2,22 @@ import { profile } from './data';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { Projects } from './components/Projects';
-import { Contact, Education, Experience, Sites, Skills, Stats } from './components/Sections';
+import { Contact, Education, Experience, Sites, Skills, Stats, Strip } from './components/Sections';
 
 export function App() {
   return (
     <>
-      <Nav name={profile.name} />
+      <Nav />
       <Hero />
+      <Strip />
       <Stats />
       <Projects />
       <Sites />
       <Experience />
-      <Education />
       <Skills />
+      <Education />
       <Contact />
-      <footer>{profile.name} · {profile.role} · {profile.city}</footer>
+      <footer>{'</>'} feito por {profile.name} com React, TypeScript e Vite · {profile.city}</footer>
     </>
   );
 }

@@ -1,13 +1,25 @@
-import { contact, education, experience, sites, skills, stats } from '../data';
+import { contact, education, experience, sites, skills, stats, techStrip } from '../data';
 import { Chips } from './Chips';
-import { Value } from './Value';
+import { Icon } from './Icon';
+import { Value, isFill } from './Value';
+
+const prod = import.meta.env.PROD;
+
+export function Strip() {
+  const items = [...techStrip, ...techStrip];
+  return (
+    <div className="strip" aria-label={`Tecnologias: ${techStrip.join(', ')}`}>
+      <div className="track" aria-hidden="true">{items.map((t, i) => <span key={i}>{t}</span>)}</div>
+    </div>
+  );
+}
 
 export function Stats() {
   return (
-    <section className="band" aria-label="Números">
+    <section className="band" aria-label="Números" style={{ paddingBottom: 0 }}>
       <div className="wrap">
         <div className="stats">
-          {stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
+          {stats.map((s) => <div className="card stat" key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
         </div>
       </div>
     </section>
@@ -16,15 +28,17 @@ export function Stats() {
 
 export function Sites() {
   return (
-    <section id="sites" className="band">
+    <section id="sites" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <h2>Sites e design</h2>
-        <p>Além dos sistemas, desenvolvo sites institucionais e e-commerces, e crio identidade visual e embalagens.</p>
-        <div className="skills">
+        <p className="eyebrow">// sites e design</p>
+        <h2>Da interface à embalagem</h2>
+        <p className="sub">Além dos sistemas, desenvolvo sites institucionais e e-commerces, e crio identidade visual e embalagens.</p>
+        <div className="grid3">
           {sites.map((s) => (
-            <section key={s.title}>
-              <h3>{s.href ? <a href={s.href} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</h3>
-              <p>{s.text} {s.fill && <span className="fill">{s.fill}</span>}</p>
+            <section className="card tile" key={s.title}>
+              <div className="ico"><Icon name={s.icon} /></div>
+              <h3>{s.href ? <a href={s.href} target="_blank" rel="noreferrer">{s.title} <Icon name="external" size={15} /></a> : s.title}</h3>
+              <p>{s.text} {s.fill && !prod && <span className="fill">{s.fill}</span>}</p>
               <Chips items={s.tags} />
             </section>
           ))}
@@ -36,14 +50,16 @@ export function Sites() {
 
 export function Experience() {
   return (
-    <section id="experiencia" className="band">
+    <section id="experiencia" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <h2>Experiência</h2>
+        <p className="eyebrow">// experiência</p>
+        <h2>Onde eu trabalhei</h2>
         <ol className="time">
           {experience.map((e) => (
             <li key={e.title} className={e.now ? 'now' : undefined}>
-              <b><Value v={e.period} /></b>
-              <span><strong>{e.title}</strong> {e.text.map((t, i) => <Value key={i} v={t} />)}</span>
+              {!(prod && isFill(e.period)) && <b><Value v={e.period} /></b>}
+              <strong>{e.title}</strong>
+              <span>{e.text.map((t, i) => <Value key={i} v={t} />)}</span>
             </li>
           ))}
         </ol>
@@ -56,24 +72,25 @@ export function Education() {
   return (
     <section id="formacao" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <h2>Formação</h2>
-        <div className="skills">
-          <section>
+        <p className="eyebrow">// formação</p>
+        <h2>Estudo contínuo</h2>
+        <div className="grid3">
+          <section className="card tile">
+            <div className="ico"><Icon name="cap" /></div>
             <h3>Acadêmica</h3>
-            {education.academic.map((a) => (
-              <p key={a.title}><b>{a.title}</b><br /><Value v={a.detail} /></p>
-            ))}
+            {education.academic.map((a) => <p key={a.title}><b style={{ color: 'var(--ink)' }}>{a.title}</b><br /><Value v={a.detail} /></p>)}
           </section>
-          <section>
+          <section className="card tile">
+            <div className="ico"><Icon name="server" /></div>
             <h3>Back-end na Alura</h3>
             <ul className="list">{education.backend.map((c) => <li key={c}>{c}</li>)}</ul>
           </section>
-          <section>
+          <section className="card tile">
+            <div className="ico"><Icon name="code" /></div>
             <h3>Front-end na Alura</h3>
             <ul className="list">{education.frontend.map((c) => <li key={c}>{c}</li>)}</ul>
           </section>
         </div>
-        <p style={{ marginTop: 16, fontSize: 14, color: 'var(--soft)' }}>São 11 trilhas concluídas na Alura entre 2022 e 2026.</p>
       </div>
     </section>
   );
@@ -83,10 +100,15 @@ export function Skills() {
   return (
     <section id="habilidades" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <h2>O que eu sei fazer</h2>
-        <div className="skills">
+        <p className="eyebrow">// habilidades</p>
+        <h2>Ferramentas do dia a dia</h2>
+        <div className="grid3">
           {skills.map((g) => (
-            <section key={g.title}><h3>{g.title}</h3><Chips items={g.items} /></section>
+            <section className="card tile" key={g.title}>
+              <div className="ico"><Icon name={g.icon} /></div>
+              <h3>{g.title}</h3>
+              <Chips items={g.items} />
+            </section>
           ))}
         </div>
       </div>
@@ -95,24 +117,27 @@ export function Skills() {
 }
 
 export function Contact() {
+  const items = contact.filter((c) => !(prod && isFill(c.value)));
   return (
-    <section id="contato" className="band deep contact">
+    <section id="contato" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <div>
-          <h2>Vamos conversar</h2>
-          <p style={{ color: 'var(--soft)' }}>
-            Estou disponível para uma vaga de desenvolvedor, presencial em Fortaleza ou remota. Posso mostrar os sistemas funcionando numa conversa.
-          </p>
-        </div>
-        <div className="links">
-          {contact.map((c) => (
-            <div key={c.label}>
-              <b>{c.label}</b>
-              {c.href && typeof c.value === 'string'
-                ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{c.value}</a>
-                : <Value v={c.value} />}
+        <div className="card cta">
+          <div>
+            <p className="eyebrow">// vamos conversar</p>
+            <h2>Tem uma vaga ou um projeto?</h2>
+            <p className="sub">Estou disponível para vagas de desenvolvedor, presenciais em Fortaleza ou remotas, e para projetos como freelancer. Posso mostrar os sistemas funcionando numa conversa.</p>
+            <div className="btns" style={{ marginTop: 20 }}>
+              <a className="btn solid" href="mailto:rodrigoarcanjo690@gmail.com"><Icon name="mail" size={18} />Mandar e-mail</a>
             </div>
-          ))}
+          </div>
+          <div className="links">
+            {items.map((c) => {
+              const inner = (<><Icon name={c.icon} /><span><small>{c.label}</small><b><Value v={c.value} /></b></span></>);
+              return c.href
+                ? <a key={c.label} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{inner}</a>
+                : <div key={c.label}>{inner}</div>;
+            })}
+          </div>
         </div>
       </div>
     </section>

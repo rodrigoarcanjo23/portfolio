@@ -2,19 +2,18 @@ const links = [
   ['#projetos', 'Projetos'],
   ['#sites', 'Sites'],
   ['#experiencia', 'Experiência'],
-  ['#formacao', 'Formação'],
   ['#habilidades', 'Habilidades'],
-  ['#contato', 'Contato'],
 ];
 
-export function Nav({ name }: { name: string }) {
+export function Nav() {
   return (
     <nav aria-label="Seções">
       <div className="wrap">
-        <b>{name}</b>
+        <a className="logo" href="#topo">&lt;Rodrigo<span>Arcanjo</span> /&gt;</a>
         {links.map(([href, label]) => (
-          <a key={href} href={href}>{label}</a>
+          <a key={href} className="link" href={href}>{label}</a>
         ))}
+        <a className="btn pink" href="#contato" style={{ minHeight: 40, padding: '0 16px' }}>Contato</a>
       </div>
     </nav>
   );
