@@ -17,7 +17,7 @@ export const profile = {
 
 export const stats = [
   { value: '3', label: 'sistemas que construí e coloquei em produção' },
-  { value: '3', label: 'sites institucionais em WordPress' },
+  { value: '5', label: 'sites e lojas online publicados' },
   { value: '2020', label: 'ano em que comecei a programar' },
   { value: '11', label: 'trilhas concluídas na Alura, além da graduação em ADS' },
 ];
@@ -107,18 +107,39 @@ export const projects: Project[] = [
     stack: ['React', 'Vite', 'Supabase', 'PostgreSQL com RLS', 'Storage', 'Capacitor', 'Node.js', 'GitHub Actions', 'EmailJS', 'Vercel'],
     result: ['Em uso, enviando relatórios automáticos todos os dias.', { fill: 'Preencher: quantos documentos ou empresas acompanha' }],
   },
+  {
+    path: '~/projetos/pedidos-satelite',
+    kicker: 'API Java · integrado ao ViaPro ERP',
+    title: 'Pedidos Satélite: captação de pedidos para vendedores externos',
+    summary: 'Sistema separado do ERP para representantes de vendas montarem pedidos, com regras que impedem mudar um pedido depois que ele vai para o financeiro.',
+    links: [
+      { label: 'Repositório da API', href: gh + 'sistema-pedidos-satelite' },
+      { label: 'Repositório da web', href: gh + 'frontend-pedidos-satelite' },
+    ],
+    problem: 'Pedidos de vendedores externos mudavam depois de enviados ao faturamento, e o preço digitado na rua podia não bater com o do sistema.',
+    built: [
+      'Máquina de estados do pedido: rascunho, enviado ao financeiro e cancelado por revisão, com trava de edição.',
+      'Revisão que cancela o pedido travado e cria uma nova versão, sem perder o histórico.',
+      'Consulta ao ViaPro ERP no momento da venda para gravar o preço e o nome reais do produto.',
+      'Webhook para as transportadoras atualizarem o rastreio do pedido.',
+      'Tratamento de erros centralizado, com respostas claras para a interface.',
+    ],
+    stack: ['Java 21', 'Spring Boot 3', 'Spring Data JPA', 'PostgreSQL', 'RestClient', 'React', 'TypeScript', 'Tailwind CSS'],
+    result: ['Mostra o mesmo cuidado com regra de negócio do ERP, agora com Java e Spring Boot.'],
+  },
 ];
 
-export const sites = [
+export const sites: { icon: string; title: string; href?: string; text: string; fill?: string; tags: string[] }[] = [
   { icon: 'globe', title: 'munila.com.br', href: 'https://munila.com.br/', text: 'Site institucional da Munila, com história, marcas, catálogo de produtos, blog e contato.', tags: ['WordPress', 'Elementor'] },
   { icon: 'globe', title: 'beegreen.eco.br', href: 'https://beegreen.eco.br/', text: 'Site da Beegreen, marca de cuidados pessoais naturais e veganos, com produtos, blog e formulário que abre a conversa no WhatsApp.', tags: ['WordPress', 'Elementor'] },
   { icon: 'globe', title: '60fitmais.com.br', href: 'https://60fitmais.com.br/', text: 'Site do 60+FIT, treino online para pessoas acima de 60 anos, com planos, perguntas frequentes e blog.', tags: ['WordPress', 'Elementor'] },
-  { icon: 'cart', title: 'E-commerces', text: 'Lojas online para pequenas empresas e restaurantes.', fill: 'Preencher: nomes ou links de 1 ou 2 lojas', tags: [] as string[] },
+  { icon: 'cart', title: 'Zaraki Bettas', href: 'https://zaraki-bettas.vercel.app/', text: 'Loja de peixes Betta em Fortaleza, com catálogo filtrável, pedido enviado pronto pelo WhatsApp, Pix com QR Code e um painel para o lojista cadastrar peixes, fotos e vídeos pelo celular.', tags: ['React', 'Vite', 'Vercel Functions', 'Vercel Blob'] },
+  { icon: 'cart', title: 'Litrufas', href: 'https://lintrufas.vercel.app/', text: 'Loja de trufas artesanais com 16 sabores, carrinho e pedido que chega pronto no WhatsApp da loja.', tags: ['React', 'Vite', 'Vercel'] },
   { icon: 'box', title: 'Embalagens Munila', text: 'Criação das artes das embalagens dos produtos da marca, além de catálogos e peças de comunicação.', tags: ['Design de embalagem', 'Photoshop', 'Identidade visual'] },
 ];
 
 export const experience: { period: Text; title: string; text: Text[]; now?: boolean }[] = [
-  { period: { fill: 'Preencher período' }, title: 'Desenvolvedor Full Stack freelancer.', text: ['Criei o DOC em dia e desenvolvi sites institucionais e e-commerces para pequenas empresas e restaurantes, do levantamento à publicação e manutenção.'], now: true },
+  { period: { fill: 'Preencher período' }, title: 'Desenvolvedor Full Stack freelancer.', text: ['Criei o DOC em dia e desenvolvi sites e lojas online para pequenos negócios, como a Zaraki Bettas e a Litrufas, do levantamento à publicação e manutenção.'], now: true },
   { period: 'out/2024 a dez/2026', title: 'Munila: designer gráfico, com desenvolvimento de sistemas.', text: ['Criei o ViaPro ERP e o MunilaLog, desenvolvi os sites da Munila e da Beegreen e criei as artes das embalagens dos produtos.'] },
   { period: '2023 a 2025', title: 'RCS Tecnologia: designer gráfico.', text: [{ fill: 'Preencher: principais entregas' }] },
 ];
