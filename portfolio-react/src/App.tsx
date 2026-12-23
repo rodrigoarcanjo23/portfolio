@@ -1,10 +1,15 @@
+import { caseBySlug } from './cases';
 import { profile } from './data';
+import { CaseStudy } from './components/CaseStudy';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { Projects } from './components/Projects';
 import { Contact, Education, Experience, Sites, Skills, Stats, Strip } from './components/Sections';
 
 export function App() {
+  const slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const c = slug ? caseBySlug(slug) : undefined;
+  if (c) return <CaseStudy c={c} />;
   return (
     <>
       <Nav />

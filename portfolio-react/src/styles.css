@@ -232,3 +232,77 @@ footer { text-align: center; color: var(--soft); font-size: 14px; padding: 32px 
   .badge { right: 0; }
   .photo-wrap { width: 100%; }
 }
+
+/* ---------- Estudo de caso ---------- */
+.flip { display: inline-flex; transform: scaleX(-1); }
+.case-hero { padding-top: clamp(110px, 12vw, 150px); }
+.case-hero h1 { font-size: clamp(44px, 7vw, 76px); background: linear-gradient(90deg, var(--cyan), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.case-tag { font-family: var(--mono); color: var(--cyan); font-size: clamp(16px, 1.8vw, 20px); margin: 10px 0 18px; }
+.case-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.case-nums .card { padding: 18px; }
+.case-nums strong { display: block; font-family: var(--display); font-size: clamp(22px, 2.6vw, 30px); color: var(--cyan); text-shadow: var(--glow-cyan); }
+.case-nums span { color: var(--soft); font-size: 14px; }
+.flow { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: f; }
+.flow li { padding: 22px; position: relative; }
+.flow-n { font-family: var(--mono); color: var(--pink); font-size: 14px; }
+.flow h3 { margin: 6px 0 8px; font-size: 21px; }
+.flow p, .area .tile p { color: var(--soft); font-size: 15px; margin: 0; }
+.area { margin-top: 30px; }
+.area > h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; }
+.area > h3 .ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.3); }
+.area .grid3 { margin-top: 14px; }
+.tile h4 { font-family: var(--display); font-size: 18px; margin: 0 0 6px; }
+.timeline { list-style: none; padding: 0; margin: 24px 0 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 22px 24px; color: var(--soft); }
+.timeline li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); box-shadow: var(--glow-cyan); }
+.timeline strong { color: var(--ink); }
+.timeline .when { display: block; font-family: var(--mono); font-size: 13px; color: var(--cyan); }
+.case-stack { margin-top: 22px; }
+.case-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(22px, 4vw, 40px); }
+
+/* Telas recriadas */
+.mock { margin: 0; border-radius: var(--radius); border: 1px solid rgba(0, 229, 255, 0.3); background: #f4f7fb; color: #142033; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0, 229, 255, 0.35); }
+.mock-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #0c2a4a; color: #dfe9f7; font: 13px var(--mono); }
+.mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.mock-bar i:nth-child(2) { background: #febc2e; } .mock-bar i:nth-child(3) { background: #28c840; }
+.mock-bar span { margin-left: 8px; } .mock-bar em { margin-left: auto; font-style: normal; color: #3dffa2; }
+.mock-body { padding: clamp(12px, 2.4vw, 22px); }
+.mock-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mock-kpis div { background: #fff; border: 1px solid #dfe6f0; border-radius: 12px; padding: 12px; }
+.mock-kpis span { display: block; font-size: 12px; color: #5b6b82; text-transform: uppercase; letter-spacing: .04em; }
+.mock-kpis strong { font-size: clamp(16px, 2vw, 22px); }
+.mock-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
+.mock-tabs span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid #dfe6f0; background: #fff; }
+.mock-tabs .on { background: #0396da; border-color: #0396da; color: #fff; }
+.mock-table { background: #fff; border: 1px solid #dfe6f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+.mock-table .tr { display: grid; grid-template-columns: 1.4fr 1.1fr 1fr 1.1fr .7fr; gap: 10px; padding: 10px 14px; border-top: 1px solid #eef2f7; align-items: center; }
+.mock-table .th { border-top: 0; background: #f7f9fc; font-size: 12px; text-transform: uppercase; color: #5b6b82; letter-spacing: .04em; }
+.mock-table small { display: block; color: #5b6b82; font-size: 12px; }
+.pill { font-style: normal; font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: #dcfce7; color: #166534; } .pill.info { background: #dbeafe; color: #1e40af; }
+.pill.warn { background: #fef3c7; color: #92400e; } .pill.bad { background: #fee2e2; color: #991b1b; }
+.late { color: #b91c1c; font-weight: 600; }
+.wh { display: grid; gap: 8px; margin-top: 16px; background: #fff; border: 1px solid #dfe6f0; border-radius: 12px; padding: 14px; }
+.wh-row { display: grid; grid-template-columns: 64px repeat(8, minmax(0, 1fr)) 24px; gap: 6px; align-items: center; }
+.wh-rua { font: 600 13px var(--mono); color: #0c2a4a; }
+.wh-dir { color: #0396da; font-weight: 700; text-align: center; }
+.wh-cell { aspect-ratio: 1.6; border-radius: 8px; display: grid; place-items: center; font: 700 14px var(--mono); color: #fff; border: 2px solid transparent; }
+.g-a { background: #0c7a4b; } .g-b { background: #5aa469; } .g-c { background: #b9d7bf; }
+.wh-cell.pick { border-color: #ff3d9a; box-shadow: 0 0 0 3px rgba(255, 61, 154, 0.25); }
+.wh-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; color: #5b6b82; }
+.wh-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; border: 2px solid transparent; }
+.wh-legend i.pick { border-color: #ff3d9a; background: #fff; }
+.mock figcaption { padding: 10px 16px; font-size: 13px; color: #5b6b82; border-top: 1px solid #dfe6f0; background: #fff; }
+
+@media (max-width: 960px) {
+  .case-nums, .mock-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-cta { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .flow { grid-template-columns: 1fr; }
+  .mock-table .tr { grid-template-columns: 1.3fr 1fr 1fr; }
+  .mock-table .tr > span:nth-child(3), .mock-table .tr > span:nth-child(5) { display: none; }
+  .wh-row { grid-template-columns: 44px repeat(8, minmax(0, 1fr)) 16px; gap: 4px; }
+  .wh-cell { font-size: 11px; }
+}

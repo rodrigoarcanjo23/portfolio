@@ -33,9 +33,10 @@ export function Projects() {
                     <p style={{ fontSize: 13, marginTop: 8 }}>Barras ilustrativas, sem dados reais.</p>
                   </>
                 )}
-                {p.links && (
+                {(p.links || p.caseSlug) && (
                   <div className="repo">
-                    {p.links.map((l) => (
+                    {p.caseSlug && <a className="btn solid" href={`/${p.caseSlug}`}>Ver o sistema por dentro<Icon name="arrow" size={18} /></a>}
+                    {p.links?.map((l) => (
                       <a key={l.href} className="btn" href={l.href} target="_blank" rel="noreferrer"><Icon name="github" size={18} />{l.label}</a>
                     ))}
                   </div>

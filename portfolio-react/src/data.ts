@@ -29,6 +29,7 @@ export type Project = {
   summary: string;
   numbers?: { value: string; label: string }[];
   links?: { label: string; href: string }[];
+  caseSlug?: string;
   problem: Text;
   built: string[];
   builtFill?: string;
@@ -42,6 +43,7 @@ const gh = 'https://github.com/rodrigoarcanjo23/';
 export const projects: Project[] = [
   {
     path: '~/projetos/viapro-erp',
+    caseSlug: 'viapro-erp',
     kicker: 'ERP + WMS · Munila',
     title: 'ViaPro ERP: armazém, produção, compras e financeiro num só sistema',
     summary: 'Substituiu planilhas e um sistema legado de um distribuidor e montador de produtos. A regra de estoque fica toda no servidor, então web e app sempre mostram o mesmo número.',
@@ -69,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     path: '~/projetos/munilalog',
+    caseSlug: 'munilalog',
     kicker: 'Logística · Munila',
     title: 'MunilaLog: entregas, fretes e transportadoras de ponta a ponta',
     summary: 'Acompanha cada nota fiscal do faturamento até a entrega e cruza tudo com os CT-es, as faturas e as tabelas de frete. Funciona na web e como app Android.',
