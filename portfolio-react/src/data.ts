@@ -141,7 +141,7 @@ export const sites: { icon: string; title: string; href?: string; text: string; 
   { icon: 'globe', title: 'agenciasocialbrasil.com.br', href: 'https://agenciasocialbrasil.com.br/', text: 'Landing page de uma agência de marketing digital, com serviços, processo, resultados de clientes e formulário que abre a conversa no WhatsApp.', tags: ['Landing page', 'Captação de contatos'] },
   { icon: 'cart', title: 'Zaraki Bettas', href: 'https://zaraki-bettas.vercel.app/', text: 'Loja de peixes Betta em Fortaleza, com catálogo filtrável, pedido enviado pronto pelo WhatsApp, Pix com QR Code e um painel para o lojista cadastrar peixes, fotos e vídeos pelo celular.', tags: ['React', 'Vite', 'Vercel Functions', 'Vercel Blob'] },
   { icon: 'cart', title: 'Litrufas', href: 'https://lintrufas.vercel.app/', text: 'Loja de trufas artesanais com 16 sabores, carrinho e pedido que chega pronto no WhatsApp da loja.', tags: ['React', 'Vite', 'Vercel'] },
-  { icon: 'box', title: 'Embalagens Munila', text: 'Criação das artes das embalagens dos produtos da marca, além de catálogos e peças de comunicação.', tags: ['Design de embalagem', 'Photoshop', 'Identidade visual'] },
+  { icon: 'box', title: 'Embalagens Munila', href: '/design', text: 'Criação das artes das embalagens dos produtos da marca, além de catálogos e peças de comunicação.', tags: ['Design de embalagem', 'Photoshop', 'Identidade visual'] },
 ];
 
 export const experience: { period: Text; title: string; text: Text[]; now?: boolean }[] = [

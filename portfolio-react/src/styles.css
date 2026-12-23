@@ -306,3 +306,17 @@ footer { text-align: center; color: var(--soft); font-size: 14px; padding: 32px 
   .wh-row { grid-template-columns: 44px repeat(8, minmax(0, 1fr)) 16px; gap: 4px; }
   .wh-cell { font-size: 11px; }
 }
+
+/* Design gráfico */
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 14px; }
+.pack { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); transition: transform .25s, border-color .25s; }
+.pack:hover { transform: translateY(-4px); border-color: rgba(0, 229, 255, 0.45); box-shadow: var(--glow-cyan); }
+.pack-img { background: #fff; aspect-ratio: 1; display: grid; place-items: center; padding: 14px; }
+.pack-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pack figcaption { padding: 10px 14px; font-family: var(--mono); font-size: 14px; }
+.credit { color: var(--soft); font-size: 13px; margin-top: 16px; }
+.ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.ig { width: 100%; height: 620px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+@media (max-width: 960px) { .grid4, .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid4, .ig-grid { grid-template-columns: 1fr; } }

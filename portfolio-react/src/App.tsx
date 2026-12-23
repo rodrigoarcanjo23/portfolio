@@ -1,6 +1,7 @@
 import { caseBySlug } from './cases';
 import { profile } from './data';
 import { CaseStudy } from './components/CaseStudy';
+import { DesignPage } from './components/DesignPage';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { Projects } from './components/Projects';
@@ -10,6 +11,7 @@ export function App() {
   const slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
   const c = slug ? caseBySlug(slug) : undefined;
   if (c) return <CaseStudy c={c} />;
+  if (slug === 'design') return <DesignPage />;
   return (
     <>
       <Nav />

@@ -37,7 +37,7 @@ export function Sites() {
           {sites.map((s) => (
             <section className="card tile" key={s.title}>
               <div className="ico"><Icon name={s.icon} /></div>
-              <h3>{s.href ? <a href={s.href} target="_blank" rel="noreferrer">{s.title} <Icon name="external" size={15} /></a> : s.title}</h3>
+              <h3>{s.href ? (s.href.startsWith('/') ? <a href={s.href}>{s.title} <Icon name="arrow" size={15} /></a> : <a href={s.href} target="_blank" rel="noreferrer">{s.title} <Icon name="external" size={15} /></a>) : s.title}</h3>
               <p>{s.text} {s.fill && !prod && <span className="fill">{s.fill}</span>}</p>
               <Chips items={s.tags} />
             </section>
