@@ -2,6 +2,7 @@ import { caseBySlug } from './cases';
 import { profile } from './data';
 import { CaseStudy } from './components/CaseStudy';
 import { DesignPage } from './components/DesignPage';
+import { Boot } from './components/Boot';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { Projects } from './components/Projects';
@@ -14,6 +15,7 @@ export function App() {
   if (slug === 'design') return <DesignPage />;
   return (
     <>
+      <Boot />
       <Nav />
       <Hero />
       <Strip />
