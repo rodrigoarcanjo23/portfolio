@@ -17,7 +17,7 @@ export const profile = {
 
 export const stats = [
   { value: '3', label: 'sistemas que construí e coloquei em produção' },
-  { value: '5', label: 'sites e lojas online publicados' },
+  { value: '8', label: 'sites e lojas online publicados' },
   { value: '2020', label: 'ano em que comecei a programar' },
   { value: '11', label: 'trilhas concluídas na Alura, além da graduação em ADS' },
 ];
@@ -133,6 +133,9 @@ export const sites: { icon: string; title: string; href?: string; text: string; 
   { icon: 'globe', title: 'munila.com.br', href: 'https://munila.com.br/', text: 'Site institucional da Munila, com história, marcas, catálogo de produtos, blog e contato.', tags: ['WordPress', 'Elementor'] },
   { icon: 'globe', title: 'beegreen.eco.br', href: 'https://beegreen.eco.br/', text: 'Site da Beegreen, marca de cuidados pessoais naturais e veganos, com produtos, blog e formulário que abre a conversa no WhatsApp.', tags: ['WordPress', 'Elementor'] },
   { icon: 'globe', title: '60fitmais.com.br', href: 'https://60fitmais.com.br/', text: 'Site do 60+FIT, treino online para pessoas acima de 60 anos, com planos, perguntas frequentes e blog.', tags: ['WordPress', 'Elementor'] },
+  { icon: 'globe', title: 'drfernandoaragao.com.br', href: 'https://drfernandoaragao.com.br/', text: 'Site de um cirurgião facial em São Luís, com procedimentos, galeria de antes e depois por procedimento, perguntas frequentes e agendamento pelo WhatsApp.', tags: ['Site institucional', 'Responsivo', 'SEO'] },
+  { icon: 'globe', title: 'artontec.com.br', href: 'https://artontec.com.br/', text: 'Site de uma empresa de engenharia contra incêndio, com serviços, especialidades e formulário de contato que envia os dados para o WhatsApp.', tags: ['Site institucional', 'Captação de contatos'] },
+  { icon: 'globe', title: 'agenciasocialbrasil.com.br', href: 'https://agenciasocialbrasil.com.br/', text: 'Landing page de uma agência de marketing digital, com serviços, processo, resultados de clientes e formulário que abre a conversa no WhatsApp.', tags: ['Landing page', 'Captação de contatos'] },
   { icon: 'cart', title: 'Zaraki Bettas', href: 'https://zaraki-bettas.vercel.app/', text: 'Loja de peixes Betta em Fortaleza, com catálogo filtrável, pedido enviado pronto pelo WhatsApp, Pix com QR Code e um painel para o lojista cadastrar peixes, fotos e vídeos pelo celular.', tags: ['React', 'Vite', 'Vercel Functions', 'Vercel Blob'] },
   { icon: 'cart', title: 'Litrufas', href: 'https://lintrufas.vercel.app/', text: 'Loja de trufas artesanais com 16 sabores, carrinho e pedido que chega pronto no WhatsApp da loja.', tags: ['React', 'Vite', 'Vercel'] },
   { icon: 'box', title: 'Embalagens Munila', text: 'Criação das artes das embalagens dos produtos da marca, além de catálogos e peças de comunicação.', tags: ['Design de embalagem', 'Photoshop', 'Identidade visual'] },
