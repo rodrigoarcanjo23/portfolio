@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { contact, education, experience, sites, skills, stats, techStrip } from '../data';
 import { Chips } from './Chips';
+import { Route } from './Route';
 import { Icon } from './Icon';
 import { Value, isFill } from './Value';
 
@@ -30,7 +32,7 @@ export function Sites() {
   return (
     <section id="sites" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="eyebrow">// sites e design</p>
+        <Route n="03" path="/sites" note={`${sites.length} itens`} />
         <h2>Da interface à embalagem</h2>
         <p className="sub">Além dos sistemas, desenvolvo sites institucionais e e-commerces, e crio identidade visual e embalagens.</p>
         <div className="grid3">
@@ -52,7 +54,7 @@ export function Experience() {
   return (
     <section id="experiencia" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="eyebrow">// experiência</p>
+        <Route n="04" path="/experiencia" />
         <h2>Onde eu trabalhei</h2>
         <ol className="time">
           {experience.map((e) => (
@@ -72,7 +74,7 @@ export function Education() {
   return (
     <section id="formacao" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="eyebrow">// formação</p>
+        <Route n="06" path="/formacao" />
         <h2>Estudo contínuo</h2>
         <div className="grid3">
           <section className="card tile">
@@ -100,7 +102,7 @@ export function Skills() {
   return (
     <section id="habilidades" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="eyebrow">// habilidades</p>
+        <Route n="05" path="/stack" />
         <h2>Ferramentas do dia a dia</h2>
         <div className="grid3">
           {skills.map((g) => (
@@ -116,14 +118,23 @@ export function Skills() {
   );
 }
 
+function useClock() {
+  const fmt = () => new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Fortaleza', hour: '2-digit', minute: '2-digit' });
+  const [t, setT] = useState(fmt);
+  useEffect(() => { const id = window.setInterval(() => setT(fmt()), 20000); return () => window.clearInterval(id); }, []);
+  return t;
+}
+
 export function Contact() {
+  const clock = useClock();
   const items = contact.filter((c) => !(prod && isFill(c.value)));
   return (
     <section id="contato" className="band" style={{ paddingTop: 0 }}>
       <div className="wrap">
+        <div className="conn"><span><i />HTTP/1.1 200 OK · conexão aberta</span><span>Fortaleza, CE · {clock} (GMT-3)</span></div>
         <div className="card cta">
           <div>
-            <p className="eyebrow">// vamos conversar</p>
+            <Route n="07" method="POST" path="/contato" status="201" note="Created" />
             <h2>Tem uma vaga ou um projeto?</h2>
             <p className="sub">Estou disponível para vagas de desenvolvedor, presenciais em Fortaleza ou remotas, e para projetos como freelancer. Posso mostrar os sistemas funcionando numa conversa.</p>
             <div className="btns" style={{ marginTop: 20 }}>

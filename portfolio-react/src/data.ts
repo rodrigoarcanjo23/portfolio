@@ -186,10 +186,12 @@ export const contact: { label: string; icon: string; value: Text; href?: string 
 export const techStrip = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'Java', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Supabase', 'Firebase', 'Docker', 'Vercel', 'GitHub Actions', 'Capacitor'];
 
 export const codeCard = [
-  { k: 'const', v: ' dev = {' },
-  { k: '  nome', v: ": 'Rodrigo Arcanjo'," },
-  { k: '  stack', v: ": ['React', 'Node', 'Java']," },
-  { k: '  emProducao', v: ': 3,' },
-  { k: '  cafe', v: ': true,' },
-  { k: '', v: '};' },
+  { k: 'GET', v: ' /rodrigo-arcanjo' },
+  { k: '200', v: ' OK · 42ms' },
+  { k: '', v: '{' },
+  { k: '  "cargo"', v: ': "Full Stack",' },
+  { k: '  "stack"', v: ': ["React", "Node", "Java"],' },
+  { k: '  "emProducao"', v: ': 3,' },
+  { k: '  "disponivel"', v: ': true' },
+  { k: '', v: '}' },
 ];

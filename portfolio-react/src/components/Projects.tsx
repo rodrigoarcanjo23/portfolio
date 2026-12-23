@@ -2,12 +2,13 @@ import { projects } from '../data';
 import { Chips } from './Chips';
 import { Icon } from './Icon';
 import { Value } from './Value';
+import { Route } from './Route';
 
 export function Projects() {
   return (
     <section id="projetos" className="band">
       <div className="wrap">
-        <p className="eyebrow">// projetos em produção</p>
+        <Route n="02" path="/projetos" note={`${projects.length} itens`} />
         <h2>Sistemas que resolvem problemas reais</h2>
         <p className="sub">Em cada um fiz tudo: levantamento, modelagem do banco, back-end, interface, app e publicação.</p>
         {projects.map((p) => (

@@ -3,6 +3,7 @@ import type { Case } from '../cases';
 import { profile } from '../data';
 import { Chips } from './Chips';
 import { Icon } from './Icon';
+import { Route } from './Route';
 import { ErpMock, LogMock } from './Mocks';
 
 export function CaseStudy({ c }: { c: Case }) {
@@ -21,7 +22,7 @@ export function CaseStudy({ c }: { c: Case }) {
       </nav>
 
       <header className="wrap case-hero">
-        <p className="eyebrow">// estudo de caso</p>
+        <Route path={`/projetos/${c.slug}`} />
         <h1>{c.name}</h1>
         <p className="case-tag">{c.tagline}</p>
         <p className="lead">{c.intro}</p>

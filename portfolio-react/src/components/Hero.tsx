@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { codeCard, contact, profile } from '../data';
 import { Icon } from './Icon';
+import { Route } from './Route';
 
 // Escreve e apaga os papéis, um de cada vez. Com "reduzir movimento" ativado, mostra só o primeiro.
 function useTyping(words: string[]) {
@@ -30,7 +31,7 @@ export function Hero() {
     <header className="band hero" id="topo">
       <div className="wrap">
         <div>
-          <span className="pill"><i />{profile.available}</span>
+          <div className="hero-top"><Route n="01" path="/rodrigo-arcanjo" status="200 OK" /><span className="pill"><i />{profile.available}</span></div>
           <h1><small>{profile.greeting}</small><span className="grad">{profile.name}</span></h1>
           <p className="role" aria-label={profile.roles.join(', ')}>{role}</p>
           <p className="lead">{profile.bio}</p>

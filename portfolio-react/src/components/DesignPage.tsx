@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { profile } from '../data';
 import { designWork, packaging, posts } from '../design';
 import { Icon } from './Icon';
+import { Route } from './Route';
 
 export function DesignPage() {
   useEffect(() => {
@@ -19,7 +20,7 @@ export function DesignPage() {
       </nav>
 
       <header className="wrap case-hero">
-        <p className="eyebrow">// design gráfico</p>
+        <Route path="/design" />
         <h1>Embalagens Munila</h1>
         <p className="case-tag">Da prateleira ao Instagram</p>
         <p className="lead">Sou o responsável pelas artes das embalagens e dos materiais de divulgação da Munila, marca de produtos infantis, de banho e de lupas de leitura. Aqui estão algumas linhas e campanhas da marca.</p>
